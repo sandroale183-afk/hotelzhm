@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123b32">
+    <meta name="description" content="Buku Saku Digital ZHM Premiere Hotel">
+
+    <title>Buku Saku ZHM Premiere Hotel</title>
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">Z</div>
+            <div>
+                <h2>ZHM PREMIERE</h2>
+                <small>HOTEL DIGITAL POCKET BOOK</small>
+            </div>
+        </div>
+        <span class="online-dot" id="connectionStatus">Online</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">WELCOME TO ZHM PREMIERE HOTEL</span>
+            <h1>Buku Saku<br>Digital Karyawan</h1>
+            <p>Pedoman kerja, peraturan, SOP, dan pengingat jadwal kerja dalam satu aplikasi.</p>
+        <div class="hero-date" id="today"></div>
+        </section>
+
+        <section class="alarm-card" id="jadwal">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">WORK REMINDER</span>
+                    <h2>Pengaturan Alarm</h2>
+                </div>
+                <span class="alarm-symbol">◷</span>
+            </div>
+
+            <div class="form-group">
+                <label for="shiftName">Nama Shift</label>
+                <select id="shiftName">
+                    <option value="Morning">Morning Shift</option>
+                    <option value="Middle">Middle Shift</option>
+                    <option value="Afternoon">Afternoon Shift</option>
+                    <option value="Night">Night Shift</option>
+                    <option value="Custom">Shift lainnya</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="workTime">Jam Mulai Kerja</label>
+                <input type="time" id="workTime" value="07:00">
+            </div>
+
+            <div class="form-group">
+                <label>Hari Kerja</label>
+                <div class="days">
+                    <label><input type="checkbox" value="1" checked> Sen</label>
+                    <label><input type="checkbox" value="2" checked> Sel</label>
+                    <label><input type="checkbox" value="3" checked> Rab</label>
+                    <label><input type="checkbox" value="4" checked> Kam</label>
+                    <label><input type="checkbox" value="5" checked> Jum</label>
+                    <label><input type="checkbox" value="6"> Sab</label>
+                    <label><input type="checkbox" value="0"> Min</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Waktu Pengingat</label>
+                <div class="reminder-options">
+                    <label><input type="checkbox" value="30" checked> 30 menit</label>
+                    <label><input type="checkbox" value="15" checked> 15 menit</label>
+                    <label><input type="checkbox" value="5" checked> 5 menit</label>
+                    <label><input type="checkbox" value="0" checked> Saat masuk</label>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="saveSchedule" type="button">
+                Simpan Jadwal Alarm
+            </button>
+
+            <button class="btn-secondary" id="enablePush" type="button">
+                🔔 Izinkan Notifikasi
+            </button>
+
+            <button class="btn-primary" id="testNotification" type="button">
+                🔔 Tes Notifikasi Sekarang
+            </button>
+
+            <button class="btn-secondary" id="stopSound" type="button">
+                🔕 Matikan Suara
+            </button>
+
+            <p class="status-message" id="alarmStatus">
+                Atur jadwal kerja untuk mengaktifkan pengingat.
+            </p>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">HOTEL GUIDELINES</span>
+                    <h2>Informasi Karyawan</h2>
+                </div>
+            </div>
+
+            <div class="menu-grid">
+                <button class="menu-card" data-target="rules">
+                    <span>📘</span>
+                    <strong>Rules Hotel</strong>
+                    <small>Peraturan karyawan</small>
+                </button>
+
+                <button class="menu-card" data-target="sop">
+                    <span>📋</span>
+                    <strong>SOP Hotel</strong>
+                    <small>Standar operasional</small>
+                </button>
+
+                <button class="menu-card" data-target="training">
+                    <span>🎓</span>
+                    <strong>Training</strong>
+                    <small>Panduan pelatihan</small>
+                </button>
+
+                <button class="menu-card" data-target="emergency">
+                    <span>🚨</span>
+                    <strong>Emergency</strong>
+                    <small>Keadaan darurat</small>
+                </button>
+            </div>
+        </section>
+
+        <section class="content-section" id="rules">
+            <button class="back-button" data-home>← Kembali</button>
+            <h2>Peraturan Hotel</h2>
+
+            <article class="info-card">
+                <h3>Disiplin dan Kehadiran</h3>
+                <ul>
+                    <li>Datang sesuai jadwal kerja.</li>
+                    <li>Melakukan absensi sesuai prosedur hotel.</li>
+                    <li>Menginformasikan keterlambatan kepada atasan.</li>
+                    <li>Tidak meninggalkan area kerja tanpa izin.</li>
+                </ul>
+            </article>
+
+            <article class="info-card">
+                <h3>Penampilan dan Grooming</h3>
+                <ul>
+                    <li>Menggunakan seragam sesuai ketentuan departemen.</li>
+                    <li>Menjaga kebersihan dan kerapian diri.</li>
+                    <li>Menggunakan tanda pengenal jika diwajibkan.</li>
+                    <li>Menjaga kebersihan area kerja.</li>
+                </ul>
+            </article>
+
+            <article class="info-card">
+                <h3>Etika Kerja</h3>
+                <ul>
+                    <li>Bersikap sopan kepada tamu dan rekan kerja.</li>
+                    <li>Menjaga kerahasiaan informasi tamu dan hotel.</li>
+                    <li>Menggunakan fasilitas hotel sesuai ketentuan.</li>
+                    <li>Menjaga komunikasi antar-departemen.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="content-section" id="sop">
+            <button class="back-button" data-home>← Kembali</button>
+            <h2>SOP Dasar Hotel</h2>
+
+            <article class="info-card">
+                <h3>Pelayanan Tamu</h3>
+                <ol>
+                    <li>Sambut tamu dengan ramah dan sopan.</li>
+                    <li>Gunakan bahasa yang santun dan jelas.</li>
+                    <li>Dengarkan kebutuhan atau keluhan tamu.</li>
+                    <li>Berikan bantuan sesuai wewenang.</li>
+                    <li>Hubungi atasan jika diperlukan.</li>
+                </ol>
+            </article>
+
+            <article class="info-card">
+                <h3>Serah Terima Shift</h3>
+                <ol>
+                    <li>Sampaikan pekerjaan yang belum selesai.</li>
+                    <li>Informasikan kendala selama shift.</li>
+                    <li>Serahkan dokumen dan perlengkapan kerja.</li>
+                    <li>Pastikan petugas berikutnya menerima informasi.</li>
+                </ol>
+            </article>
+
+            <article class="info-card">
+                <h3>Kebersihan Area Kerja</h3>
+                <ol>
+                    <li>Periksa kebersihan area sebelum bekerja.</li>
+                    <li>Pastikan peralatan tersimpan dengan baik.</li>
+                    <li>Laporkan kerusakan kepada atasan.</li>
+                    <li>Jaga kebersihan setelah bekerja.</li>
+                </ol>
+            </article>
+        </section>
+
+        <section class="content-section" id="training">
+            <button class="back-button" data-home>← Kembali</button>
+            <h2>Materi Training</h2>
+
+            <article class="info-card">
+                <h3>Basic Hospitality</h3>
+                <p>Pelayanan hotel berfokus pada keramahan, ketepatan, kepedulian, dan kenyamanan tamu.</p>
+            </article>
+
+            <article class="info-card">
+                <h3>Komunikasi Antar-Departemen</h3>
+                <p>Gunakan komunikasi yang jelas, sopan, dan sesuai jalur koordinasi hotel.</p>
+            </article>
+
+            <article class="info-card">
+                <h3>Guest Complaint Handling</h3>
+                <ol>
+                    <li>Dengarkan keluhan tamu dengan tenang.</li>
+                    <li>Tunjukkan empati dan minta maaf dengan sopan.</li>
+                    <li>Catat informasi keluhan.</li>
+                    <li>Koordinasikan penyelesaian dengan atasan.</li>
+                    <li>Lakukan tindak lanjut sesuai arahan.</li>
+                </ol>
+            </article>
+        </section>
+
+        <section class="content-section" id="emergency">
+            <button class="back-button" data-home>← Kembali</button>
+            <h2>Keadaan Darurat</h2>
+
+            <article class="info-card">
+                <h3>Kebakaran</h3>
+                <ul>
+                    <li>Segera laporkan kepada petugas atau atasan.</li>
+                    <li>Ikuti jalur evakuasi yang ditetapkan.</li>
+                    <li>Jangan menggunakan lift saat kebakaran.</li>
+                    <li>Gunakan APAR hanya jika terlatih dan situasi aman.</li>
+                </ul>
+            </article>
+
+            <article class="info-card">
+                <h3>Kondisi Medis Darurat</h3>
+                <ul>
+                    <li>Segera hubungi petugas yang berwenang.</li>
+                    <li>Jangan memindahkan korban kecuali ada bahaya langsung.</li>
+                    <li>Ikuti prosedur pertolongan pertama hotel.</li>
+                </ul>
+            </article>
+
+            <article class="info-card">
+                <h3>Catatan Penting</h3>
+                <p>Materi ini merupakan panduan awal. Selalu ikuti SOP resmi dan instruksi manajemen ZHM Premiere Hotel.
+                </p>
+            </article>
+        </section>
+
+        <section class="content-section" id="testAlarm">
+            <button class="back-button" data-home>← Kembali</button>
+            <h2>Tes Alarm</h2>
+            <p>Pengujian notifikasi tersedia pada halaman Pengaturan Alarm di Beranda.</p>
+            <button class="btn-primary" type="button" data-home>
+                Kembali ke Pengaturan Alarm
+            </button>
+        </section>
+
+        <p class="status-message">
+            <strong>Important Notice</strong><br>
+            Materi ini merupakan draft panduan umum. Peraturan dan SOP resmi harus disesuaikan dengan kebijakan
+            manajemen ZHM Premiere Hotel.
+        </p>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <button data-home>⌂<small>Beranda</small></button>
+        <button data-target="rules">▤<small>Rules</small></button>
+        <button data-target="sop">▣<small>SOP</small></button>
+        <button data-target="testAlarm">◷<small>Alarm</small></button>
+    </nav>
+
+    <script type="module" src="./app.js"></script>
+
+</body>
+
+</html>
