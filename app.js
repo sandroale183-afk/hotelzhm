@@ -1,4 +1,34 @@
 
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+
+import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging.js";
+
+/* ==========================================
+   FIREBASE CONFIGURATION
+========================================== */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAGpRgQkGPRvhGBCUqHuQlNkfn5d_jItqQ",
+  authDomain: "zhm-premiere.firebaseapp.com",
+  projectId: "zhm-premiere",
+  storageBucket: "zhm-premiere.firebasestorage.app",
+  messagingSenderId: "904613435104",
+  appId: "1:904613435104:web:0461b41aad0f7a40f26285",
+  measurementId: "G-9CDM0F71DT"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const messaging = getMessaging(firebaseApp);
+
+const VAPID_KEY = "BJ5VZwdkF0j8VsYlaeoSlU2UvaPoEzvotlEvEdVVgDxgDgcg-xIGpueCpYWc24L0488A0MMNULW12TS-AIp9sn0";
+
+
 /* ==========================================
    1. PENGATURAN APLIKASI
 ========================================== */
@@ -77,11 +107,12 @@ function getSelectedReminders() {
 }
 
 
+
 /* ==========================================
    6. SIMPAN JADWAL
 ========================================== */
 
-function saveSchedule() {
+async function saveSchedule() {
   const shiftName =
     document.getElementById("shiftName").value;
 
@@ -113,16 +144,67 @@ function saveSchedule() {
     reminders
   };
 
+  // Simpan jadwal secara lokal
   localStorage.setItem(
     STORAGE_KEY,
     JSON.stringify(schedule)
   );
 
-  showStatus(
-    `Jadwal ${shiftName} pukul ${workTime} berhasil disimpan.`
-  );
+  // Pastikan izin notifikasi sudah diberikan
+  if (Notification.permission !== "granted") {
+    showStatus(
+      "Jadwal tersimpan di perangkat. Aktifkan notifikasi terlebih dahulu agar jadwal tersimpan ke Firebase."
+    );
 
-  checkWorkSchedule();
+    checkWorkSchedule();
+    return;
+  }
+
+  try {
+    // Hubungkan ke Firebase jika belum tersedia
+    if (!firebaseUid || !fcmToken) {
+      const success = await initializePush();
+
+      if (!success) {
+        showStatus(
+          "Jadwal tersimpan lokal, tetapi gagal disimpan ke Firebase."
+        );
+        return;
+      }
+    }
+
+    // Simpan jadwal ke Firestore
+    await setDoc(
+      doc(db, "schedules", firebaseUid),
+      {
+        uid: firebaseUid,
+        token: fcmToken,
+        shiftName: shiftName,
+        workTime: workTime,
+        timezone:
+          Intl.DateTimeFormat().resolvedOptions().timeZone ||
+          "Asia/Jakarta",
+        weekdays: weekdays,
+        reminders: reminders,
+        enabled: true
+      },
+      { merge: true }
+    );
+
+    showStatus(
+      `Jadwal ${shiftName} pukul ${workTime} berhasil disimpan ke Firebase.`
+    );
+
+    checkWorkSchedule();
+
+  } catch (error) {
+    console.error("Gagal menyimpan jadwal Firebase:", error);
+
+    showStatus(
+      "Jadwal tersimpan lokal, tetapi gagal dikirim ke Firebase: " +
+      error.message
+    );
+  }
 }
 
 
@@ -166,7 +248,44 @@ function loadSchedule() {
   }
 }
 
+/* ==========================================
+   FIREBASE LOGIN & PUSH TOKEN
+========================================== */
 
+let firebaseUid = null;
+let fcmToken = null;
+
+async function initializePush() {
+  try {
+    const userCredential = await signInAnonymously(auth);
+    firebaseUid = userCredential.user.uid;
+
+    const registration = await registerServiceWorker();
+
+    if (!registration) {
+      throw new Error("Service Worker belum aktif.");
+    }
+
+    fcmToken = await getToken(messaging, {
+      vapidKey: VAPID_KEY,
+      serviceWorkerRegistration: registration
+    });
+
+    if (!fcmToken) {
+      throw new Error("Token notifikasi tidak berhasil diperoleh.");
+    }
+
+    console.log("Firebase UID berhasil:", firebaseUid);
+    console.log("FCM Token berhasil diperoleh.");
+
+    return true;
+
+  } catch (error) {
+    console.error("Firebase Push Error:", error);
+    showStatus("Gagal menghubungkan notifikasi Firebase: " + error.message);
+    return false;
+  }
+}
 /* ==========================================
    8. SERVICE WORKER
 ========================================== */
@@ -218,12 +337,14 @@ async function enablePush() {
       return;
     }
 
-    await registerServiceWorker();
+    const success = await initializePush();
+
+    if (!success) return;
 
     unlockAudio();
 
     showStatus(
-      "Izin notifikasi aktif. Alarm lokal siap saat halaman berjalan."
+      "Notifikasi Firebase berhasil diaktifkan."
     );
 
   } catch (error) {
@@ -231,7 +352,6 @@ async function enablePush() {
     showStatus("Gagal mengaktifkan notifikasi.");
   }
 }
-
 
 /* ==========================================
    10. TAMPILKAN NOTIFIKASI

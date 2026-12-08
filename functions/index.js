@@ -11,7 +11,7 @@ const db = admin.firestore();
 const messaging = admin.messaging();
 
 // GANTI USERNAME DENGAN USERNAME GITHUB KAMU
-const APP_URL = "https://USERNAME.github.io/buku-saku-zhm/";
+const APP_URL = "https://sandroale183-afk.github.io/hotelzhm/";
 
 const TIME_ZONE_DEFAULT = "Asia/Jakarta";
 
